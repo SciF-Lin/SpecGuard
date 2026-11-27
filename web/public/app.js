@@ -1,5 +1,12 @@
-const targetInput = document.getElementById('target');
 const scanButton = document.getElementById('scan');
+let scenario = 'compliant';
+
+document.querySelectorAll('.scenario').forEach((button) => {
+  button.addEventListener('click', () => {
+    scenario = button.dataset.scenario;
+    document.querySelectorAll('.scenario').forEach((b) => b.classList.toggle('active', b === button));
+  });
+});
 const errorBox = document.getElementById('error');
 const resultBox = document.getElementById('result');
 const scoreEl = document.getElementById('score');
@@ -52,7 +59,7 @@ async function runScan() {
     const response = await fetch('/api/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path: targetInput.value.trim() || '.' }),
+      body: JSON.stringify({ scenario }),
     });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);

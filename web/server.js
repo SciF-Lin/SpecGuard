@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createReport, TargetError } from '../src/checker.js';
+import { makeDemoFixture } from '../src/demo-fixture.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -55,9 +56,22 @@ function handleScan(request, response) {
   });
   request.on('end', () => {
     try {
-      const { path: target } = JSON.parse(body || '{}');
+      const payload = JSON.parse(body || '{}');
+      // Scenario mode matches the hosted Vercel demo: run the real engine on a fixture.
+      if (payload.scenario) {
+        const root = makeDemoFixture(payload.scenario);
+        try {
+          const report = createReport(root);
+          report.target = `demo://${payload.scenario}`;
+          report.scenario = payload.scenario;
+          return sendJson(response, 200, report);
+        } finally {
+          // fixture cleanup handled by process exit in local mode
+        }
+      }
+      const target = payload.path;
       if (!target || typeof target !== 'string') {
-        return sendJson(response, 400, { error: 'A "path" string is required.' });
+        return sendJson(response, 400, { error: 'A "path" or "scenario" is required.' });
       }
       const resolved = path.resolve(ALLOWED_ROOT, target);
       if (resolved !== ALLOWED_ROOT && !resolved.startsWith(`${ALLOWED_ROOT}${path.sep}`)) {

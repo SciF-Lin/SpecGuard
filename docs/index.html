@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecGuard — Live Kiroween 2026 Compliance Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true">
+        <span class="eye left"></span><span class="eye right"></span><span class="mouth"></span>
+      </div>
+      <div>
+        <p class="eyebrow">KIROWEEN 2026 · SPEC-DRIVEN DEVELOPMENT</p>
+        <h1>SpecGuard</h1>
+        <p class="tagline">Guard your specs. Exorcise the red line. Submit with confidence.</p>
+      </div>
+    </header>
+
+    <section class="panel intro">
+      <h2>What it is</h2>
+      <p>SpecGuard turns the Kiroween 2026 submission checklist into an executable, repeatable audit. Its signature feature is detecting the <strong>#1 disqualification trap</strong> — a <code>.kiro</code> directory hidden by <code>.gitignore</code>. It is zero-dependency, read-only, and runs on Node.js core modules alone.</p>
+      <p class="muted">This page runs the <strong>real rule engine</strong> from the repository in your browser — no backend, no install, no login. Pick a scenario and watch the same eight rules that power the CLI execute live.</p>
+    </section>
+
+    <section class="panel demo">
+      <p class="eyebrow">LIVE DEMO · REAL RULE ENGINE</p>
+      <h2>Run an audit</h2>
+      <div class="scenario-row">
+        <button class="scenario active" type="button" data-scenario="compliant">✔ Compliant repo</button>
+        <button class="scenario" type="button" data-scenario="redline">✖ Red-line repo</button>
+      </div>
+      <div id="result" class="result hidden" aria-live="polite">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow">COMPLIANCE REPORT</p>
+            <h3 id="score-title">Compliance score</h3>
+          </div>
+          <div class="gauge" id="gauge"><span id="score">0</span><small>%</small></div>
+        </div>
+        <p id="verdict" class="verdict"></p>
+        <div id="checks" class="checks"></div>
+      </div>
+    </section>
+
+    <section class="panel formula">
+      <p class="eyebrow">SPEC TRACEABILITY</p>
+      <h2>Requirements coverage</h2>
+      <p class="formula-line">C<sub>trace</sub> = |R<sub>covered</sub>| / |R<sub>total</sub>| × 100%</p>
+      <p class="formula-live">Live for the selected scenario:
+        <strong id="r-covered">0</strong> covered / <strong id="r-total">0</strong> total =
+        <strong class="accent" id="c-trace">0%</strong></p>
+      <p class="muted">Every spec requirement should be traceable to a completed task. SpecGuard's spec-completeness and task-tracking rules keep this coverage honest.</p>
+    </section>
+
+    <section class="panel architecture">
+      <p class="eyebrow">ARCHITECTURE</p>
+      <h2>How it fits together</h2>
+      <svg viewBox="0 0 660 250" role="img" aria-label="SpecGuard architecture diagram" class="arch-svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#a978ff" />
+          </marker>
+        </defs>
+        <g fill="none" stroke="#a978ff" stroke-width="2" marker-end="url(#arrow)">
+          <line x1="120" y1="90" x2="190" y2="90" /><line x1="120" y1="160" x2="190" y2="160" />
+          <line x1="390" y1="125" x2="465" y2="125" />
+        </g>
+        <g font-family="Segoe UI, sans-serif" font-size="13" fill="#f7f3ea">
+          <rect x="14" y="62" width="106" height="56" rx="10" fill="#241a2e" stroke="#483560" />
+          <text x="67" y="85" text-anchor="middle">CLI</text><text x="67" y="103" text-anchor="middle" font-size="11" fill="#a89fb5">index.js</text>
+          <rect x="14" y="132" width="106" height="56" rx="10" fill="#241a2e" stroke="#483560" />
+          <text x="67" y="155" text-anchor="middle">Web / Demo</text><text x="67" y="173" text-anchor="middle" font-size="11" fill="#a89fb5">browser engine</text>
+          <rect x="190" y="70" width="200" height="110" rx="12" fill="#2c1b3d" stroke="#a978ff" />
+          <text x="290" y="98" text-anchor="middle" font-weight="bold">Rule Engine</text>
+          <text x="290" y="120" text-anchor="middle" font-size="11" fill="#ffd166">8 rules · 2 critical</text>
+          <text x="290" y="140" text-anchor="middle" font-size="11" fill="#a89fb5">specs · hooks · steering</text>
+          <text x="290" y="158" text-anchor="middle" font-size="11" fill="#a89fb5">gitignore · license · readme</text>
+          <rect x="465" y="95" width="180" height="60" rx="10" fill="#241a2e" stroke="#483560" />
+          <text x="555" y="120" text-anchor="middle">Compliance Report</text>
+          <text x="555" y="139" text-anchor="middle" font-size="11" fill="#a89fb5">score · exit code · fixes</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="panel usage">
+      <p class="eyebrow">HOW KIRO WAS USED</p>
+      <h2>SpecGuard vs. Vibe Mode</h2>
+      <div class="two-col">
+        <div>
+          <h3>Spec-driven development</h3>
+          <p>The whole tool is specified in <code>.kiro/specs/specguard-cli/</code>: <code>requirements.md</code> (6 requirements with acceptance criteria), <code>design.md</code> (rule contract, data model, error handling) and <code>tasks.md</code> (implementation checklist). Every rule traces back to an acceptance criterion.</p>
+        </div>
+        <div>
+          <h3>Vibe Mode</h3>
+          <p>Vibe mode accelerated UI ideation in <code>web/public/</code>, but the compliance-critical parts — the red-line regex, exit codes and remediation text — were driven by the spec. The difference was measurable: spec-driven code had explicit criteria to verify.</p>
+        </div>
+      </div>
+      <h3>Agent Hooks &amp; Steering</h3>
+      <p>Three <code>v1</code> hooks in <code>.kiro/hooks/</code> fire on <code>PostFileSave</code> to validate spec completeness, block the <code>.gitignore</code> red line and check hook JSON. Four steering docs in <code>.kiro/steering/</code> give Kiro permanent product, tech, structure and compliance context.</p>
+    </section>
+
+    <section class="panel commands">
+      <p class="eyebrow">RUN IT LOCALLY</p>
+      <h2>Commands</h2>
+      <pre><code>git clone https://github.com/SciF-Lin/SpecGuard.git
+cd SpecGuard
+node index.js check .          <span class="comment"># audit a project</span>
+node index.js check . --json   <span class="comment"># CI output</span>
+npm start                      <span class="comment"># themed web dashboard</span>
+node --test                    <span class="comment"># 8 tests, zero dependencies</span></code></pre>
+      <p class="muted">Node.js 20+ · no <code>npm install</code> required · MIT licensed</p>
+    </section>
+
+    <footer>
+      <p>SpecGuard · A Kiroween 2026 entry · Public repo: github.com/SciF-Lin/SpecGuard</p>
+    </footer>
+  </main>
+  <script src="engine.js"></script>
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

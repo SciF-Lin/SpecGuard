@@ -22,9 +22,10 @@
     </header>
 
     <section class="panel scan-panel">
-      <label for="target">Project path <span class="hint">relative to the workspace root</span></label>
-      <div class="input-row">
-        <input id="target" type="text" value="." spellcheck="false" aria-label="Project path to scan" />
+      <label>Demo scenario <span class="hint">the real SpecGuard rule engine runs in the cloud</span></label>
+      <div class="scenario-row">
+        <button class="scenario active" type="button" data-scenario="compliant">✔ Compliant repo</button>
+        <button class="scenario" type="button" data-scenario="redline">✖ Red-line repo</button>
         <button id="scan" type="button">Run audit</button>
       </div>
       <p id="error" class="error" role="alert"></p>

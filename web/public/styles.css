@@ -52,13 +52,7 @@ h1 { margin: 0; font-size: 42px; line-height: 1; letter-spacing: -.02em; }
 
 label { display: block; font-weight: 600; margin-bottom: 10px; }
 .hint { color: var(--muted); font-weight: 400; font-size: 12px; }
-.input-row { display: flex; gap: 10px; }
-input {
-  flex: 1; min-width: 0; padding: 12px 14px; border-radius: 10px;
-  border: 1px solid var(--panel-edge); background: #170f22; color: var(--ink);
-  font: 14px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-input:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
+.scenario-row { display: flex; gap: 10px; flex-wrap: wrap; }
 button {
   padding: 12px 22px; border: 0; border-radius: 10px; cursor: pointer;
   background: linear-gradient(135deg, var(--pumpkin), #ff6b3d); color: #1b0f16;
@@ -66,6 +60,13 @@ button {
 }
 button:hover { filter: brightness(1.08); }
 button:disabled { opacity: .55; cursor: wait; }
+button.scenario {
+  background: #170f22; color: var(--muted); border: 1px solid var(--panel-edge);
+  font-weight: 600;
+}
+button.scenario.active {
+  background: rgba(169,120,255,.18); color: var(--ink); border-color: var(--violet);
+}
 .error { color: var(--red); margin: 12px 0 0; font-size: 13px; min-height: 1em; }
 
 .result-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -101,5 +102,5 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 3
 @media (max-width: 600px) {
   .masthead { gap: 14px; } h1 { font-size: 32px; } .mark { width: 58px; height: 58px; }
   .eye { top: 21px; } .mouth { bottom: 12px; }
-  .input-row { flex-direction: column; } .shell { padding: 26px 14px; }
+  .scenario-row { flex-direction: column; } .shell { padding: 26px 14px; }
 }
