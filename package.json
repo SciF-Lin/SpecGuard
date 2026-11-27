@@ -1,0 +1,26 @@
+{
+  "name": "specguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Kiroween 2026 compliance guardian for spec-driven development with Kiro specs, Agent Hooks and steering.",
+  "license": "MIT",
+  "author": "SciF-Lin",
+  "keywords": [
+    "kiro",
+    "kiroween",
+    "spec-driven-development",
+    "agent-hooks",
+    "steering",
+    "compliance"
+  ],
+  "scripts": {
+    "check": "node index.js check .",
+    "check:json": "node index.js check . --json",
+    "start": "node web/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

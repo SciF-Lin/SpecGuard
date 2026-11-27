@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecGuard — Kiroween 2026 Compliance Guardian</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true">
+        <span class="eye left"></span><span class="eye right"></span>
+        <span class="mouth"></span>
+      </div>
+      <div>
+        <p class="eyebrow">KIROWEEN 2026 · SPEC-DRIVEN DEVELOPMENT</p>
+        <h1>SpecGuard</h1>
+        <p class="tagline">Guard your specs. Exorcise the red line. Submit with confidence.</p>
+      </div>
+    </header>
+
+    <section class="panel scan-panel">
+      <label for="target">Project path <span class="hint">relative to the workspace root</span></label>
+      <div class="input-row">
+        <input id="target" type="text" value="." spellcheck="false" aria-label="Project path to scan" />
+        <button id="scan" type="button">Run audit</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="result" class="panel result hidden" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">COMPLIANCE REPORT</p>
+          <h2 id="score-title">Score</h2>
+        </div>
+        <div class="gauge" id="gauge"><span id="score">0</span><small>%</small></div>
+      </div>
+      <p id="verdict" class="verdict"></p>
+      <div id="checks" class="checks"></div>
+      <p class="stamp" id="stamp"></p>
+    </section>
+
+    <footer>
+      <p>Zero dependencies · Read-only · Node core only · MIT licensed</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

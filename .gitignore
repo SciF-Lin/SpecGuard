@@ -1,0 +1,27 @@
+# Runtime artifacts
+node_modules/
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE local state (NOT .kiro — .kiro must stay tracked)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Test / coverage output
+coverage/
+*.log
+
+# Local environment
+.env
+.env.local
+
+# NOTE FOR KIROWEEN 2026:
+# Do NOT add .kiro, .kiro/ or /.kiro to this file.
+# Ignoring .kiro disqualifies the submission. SpecGuard's gitignore-redline
+# rule and the guard-gitignore-redline Agent Hook both protect this invariant.

@@ -1,0 +1,31 @@
+# Implementation Plan
+
+- [x] 1. Set up the zero-dependency Node.js project skeleton and package metadata
+  - [x] 1.1 Create `package.json` with `type: module` and dependency-free scripts
+  - [x] 1.2 Create `index.js` CLI entry point
+- [x] 2. Implement the rule engine core
+  - [x] 2.1 Build `src/rules.js` rule registry with `run(ctx)` contract
+  - [x] 2.2 Implement `.kiro` root and three-pillar rules
+  - [x] 2.3 Implement spec completeness rule (requirements/design/tasks)
+  - [x] 2.4 Implement hook JSON validation rule
+  - [x] 2.5 Implement steering Markdown rule
+  - [x] 2.6 Implement the `.gitignore` red line rule with critical severity
+  - [x] 2.7 Implement license detection rule
+  - [x] 2.8 Implement README presence rule
+- [x] 3. Implement reporting
+  - [x] 3.1 Terminal reporter with ANSI colors and score
+  - [x] 3.2 JSON serializer with stable key order
+  - [x] 3.3 Exit-code mapping (0 / 1 / 2)
+- [x] 4. Implement the CLI argument parser
+  - [x] 4.1 `check [path]`, `--json`, `--quiet`, `--version`, `--help`
+- [x] 5. Implement the local web dashboard
+  - [x] 5.1 `web/server.js` with static serving and `POST /api/scan`
+  - [x] 5.2 Costume Contest themed UI in `web/public`
+- [x] 6. Author Kiro artifacts used to build this project
+  - [x] 6.1 Specs: requirements / design / tasks
+  - [x] 6.2 Agent Hooks in `.kiro/hooks` using the `v1` schema
+  - [x] 6.3 Steering docs with `always` and `fileMatch` inclusion modes
+- [x] 7. Write tests with `node:test`
+  - [x] 7.1 Rule unit tests with temporary directories
+  - [x] 7.2 CLI integration test for JSON output and exit codes
+- [x] 8. Write MIT license and README with Kiro usage write-up
